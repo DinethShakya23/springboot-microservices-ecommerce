@@ -1,0 +1,26 @@
+version: "3.9"     # Docker compose version
+name: 'spring-boot-microservices-ecommerce '   # Name of the Docker Compose project
+
+services:    #` Define the services/containers to be run
+  catalog-db:
+    image: postgres:16-alpine
+    container_name: catalog-db
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=postgres
+
+# Expose PostgreSQL port to the host machine
+    ports:
+      - "15432:5432"
+
+    healthcheck:                                            # Health check configuration for the PostgreSQL container
+      test: [ "CMD-SHELL", "pg_isready -U postgres" ] # Check if PostgreSQL is ready.
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+    deploy:
+      resources:
+          limits:
+              memory: 512M
