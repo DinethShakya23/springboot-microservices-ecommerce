@@ -30,8 +30,8 @@ jobs:
           distribution: 'temurin'            # Use Eclipse Temurin distribution
           cache: 'maven'                     # Cache Maven dependencies
 
-#      - name: Make Maven wrapper executable
-#        run: chmod +x mvnw
+      - name: Make Maven wrapper executable
+        run: chmod +x mvnw
 
       - name: Build with Maven
         run: ./mvnw -ntp verify
