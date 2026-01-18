@@ -1,22 +1,78 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
     <modelVersion>4.0.0</modelVersion>
 
+    <!-- Spring Boot Parent -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.0.1</version>
+        <relativePath/>
+    </parent>
+
     <groupId>com.ecommerce</groupId>
-    <artifactId>spring-boot-microdervices-ecommerce</artifactId>
+    <artifactId>spring-boot-microservices-ecommerce</artifactId>
     <version>1.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
+    <name>Spring Boot Microservices E-Commerce</name>
 
     <properties>
-        <maven.compiler.source>21</maven.compiler.source>    <!--//jdk version- 21-temurin  -->
-        <maven.compiler.target>21</maven.compiler.target>
+        <java.version>21</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
+    <!-- Declare microservices -->
     <modules>
-
-
+        <module>catalog-service</module>
     </modules>
+
+    <build>
+        <plugins>
+<!--                         code formatting plugin                            -->
+            <plugin>
+                <groupId>com.diffplug.spotless</groupId>
+                <artifactId>spotless-maven-plugin</artifactId>
+                <version>3.1.0</version>
+
+                <configuration>
+                    <java>
+                        <!-- Order imports consistently -->
+                        <importOrder />
+                        <!-- Remove unused imports -->
+                        <removeUnusedImports />
+                        <!-- Use Palantir Java Formatter -->
+                        <palantirJavaFormat>
+                            <version>2.35.0</version>
+                        </palantirJavaFormat>
+                        <!-- Properly format annotations -->
+                        <formatAnnotations />
+                    </java>
+                </configuration>
+
+                <executions>
+                    <!-- Check formatting during build -->
+                    <execution>
+                        <id>spotless-check</id>
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+                    </execution>
+
+                    <!-- Apply formatting manually -->
+                    <execution>
+                        <id>spotless-apply</id>
+                        <goals>
+                            <goal>apply</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
 
 </project>
