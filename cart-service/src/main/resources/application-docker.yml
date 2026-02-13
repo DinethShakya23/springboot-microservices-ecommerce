@@ -1,0 +1,50 @@
+# Cart Service Docker Configuration
+
+spring:
+  application:
+    name: cart-service
+  data:
+    redis:
+      host: cart-redis
+      port: 6379
+      password: ""
+      timeout: 60000
+
+server:
+  port: 8083
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://service-discovery:8761/eureka/
+  instance:
+    prefer-ip-address: true
+    lease-renewal-interval-in-seconds: 30
+    lease-expiration-duration-in-seconds: 90
+
+jwt:
+  secret: ${JWT_SECRET:hansagiri-grocery-shop-jwt-secret-key-2026-super-secure-minimum-256-bits}
+
+spring.cloud.openfeign:
+  client:
+    config:
+      default:
+        connect-timeout: 5000
+        read-timeout: 5000
+
+logging:
+  level:
+    com.ecommerce.cartservice: INFO
+    org.springframework.data.redis: INFO

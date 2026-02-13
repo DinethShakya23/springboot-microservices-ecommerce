@@ -1,0 +1,120 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.2)
+
+2026-02-13T13:54:49.017+05:30  INFO 23824 --- [notification-service] [           main] c.e.n.NotificationServiceApplication     : Starting NotificationServiceApplication v0.0.1-SNAPSHOT using Java 24.0.1 with PID 23824 (C:\Users\dinet\Documents\GitHub\project-microservices\springboot-microservices-ecommerce\notification-service\target\notification-service-0.0.1-SNAPSHOT.jar started by dinet in C:\Users\dinet\Documents\GitHub\project-microservices\springboot-microservices-ecommerce)
+2026-02-13T13:54:49.020+05:30 DEBUG 23824 --- [notification-service] [           main] c.e.n.NotificationServiceApplication     : Running with Spring Boot v3.4.2, Spring v6.2.2
+2026-02-13T13:54:49.022+05:30  INFO 23824 --- [notification-service] [           main] c.e.n.NotificationServiceApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-02-13T13:54:52.017+05:30  INFO 23824 --- [notification-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-02-13T13:54:52.326+05:30  INFO 23824 --- [notification-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 291 ms. Found 1 JPA repository interface.
+2026-02-13T13:54:52.985+05:30  INFO 23824 --- [notification-service] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=92c2c2a8-9335-3bc8-bc26-379b323486af
+2026-02-13T13:54:54.738+05:30  INFO 23824 --- [notification-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8085 (http)
+2026-02-13T13:54:54.767+05:30  INFO 23824 --- [notification-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-02-13T13:54:54.767+05:30  INFO 23824 --- [notification-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.34]
+2026-02-13T13:54:54.817+05:30  INFO 23824 --- [notification-service] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-02-13T13:54:54.818+05:30  INFO 23824 --- [notification-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 5698 ms
+2026-02-13T13:54:55.419+05:30 DEBUG 23824 --- [notification-service] [           main] c.e.n.security.JwtAuthenticationFilter   : Filter 'jwtAuthenticationFilter' configured for use
+2026-02-13T13:54:55.807+05:30  INFO 23824 --- [notification-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-02-13T13:54:56.123+05:30  INFO 23824 --- [notification-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@98712fa
+2026-02-13T13:54:56.126+05:30  INFO 23824 --- [notification-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-02-13T13:54:56.171+05:30  INFO 23824 --- [notification-service] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:15435/notification_db (PostgreSQL 16.11)
+2026-02-13T13:54:56.285+05:30  INFO 23824 --- [notification-service] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 1 migration (execution time 00:00.060s)
+2026-02-13T13:54:56.333+05:30  INFO 23824 --- [notification-service] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 1
+2026-02-13T13:54:56.340+05:30  INFO 23824 --- [notification-service] [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-02-13T13:54:56.625+05:30  INFO 23824 --- [notification-service] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-02-13T13:54:56.837+05:30  INFO 23824 --- [notification-service] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.5.Final
+2026-02-13T13:54:56.916+05:30  INFO 23824 --- [notification-service] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-02-13T13:54:57.421+05:30  INFO 23824 --- [notification-service] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-02-13T13:54:57.519+05:30  WARN 23824 --- [notification-service] [           main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-02-13T13:54:57.537+05:30  INFO 23824 --- [notification-service] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 16.11
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-02-13T13:54:58.568+05:30  INFO 23824 --- [notification-service] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-02-13T13:54:58.640+05:30  INFO 23824 --- [notification-service] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-02-13T13:54:59.214+05:30  INFO 23824 --- [notification-service] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-02-13T13:55:00.813+05:30  WARN 23824 --- [notification-service] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-02-13T13:55:00.859+05:30  WARN 23824 --- [notification-service] [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: e4f8cb91-4938-4141-b6c6-437b62a89885
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-02-13T13:55:00.883+05:30  INFO 23824 --- [notification-service] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-02-13T13:55:02.480+05:30  INFO 23824 --- [notification-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 19 endpoints beneath base path '/actuator'
+2026-02-13T13:55:03.555+05:30  INFO 23824 --- [notification-service] [           main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestTemplate.
+2026-02-13T13:55:03.651+05:30  WARN 23824 --- [notification-service] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-02-13T13:55:03.719+05:30 DEBUG 23824 --- [notification-service] [           main] .a.r.l.a.MessagingMessageListenerAdapter : Inferred argument type for public void com.ecommerce.notificationservice.consumer.OrderCreatedEventConsumer.handleOrderCreated(com.ecommerce.notificationservice.dto.OrderCreatedEvent) is class com.ecommerce.notificationservice.dto.OrderCreatedEvent
+2026-02-13T13:55:03.742+05:30 DEBUG 23824 --- [notification-service] [           main] o.s.a.r.l.SimpleMessageListenerContainer : No global properties bean
+2026-02-13T13:55:03.746+05:30 DEBUG 23824 --- [notification-service] [           main] .a.r.l.a.MessagingMessageListenerAdapter : Inferred argument type for public void com.ecommerce.notificationservice.consumer.OrderReadyEventConsumer.handleOrderReady(com.ecommerce.notificationservice.dto.OrderReadyEvent) is class com.ecommerce.notificationservice.dto.OrderReadyEvent
+2026-02-13T13:55:03.747+05:30 DEBUG 23824 --- [notification-service] [           main] o.s.a.r.l.SimpleMessageListenerContainer : No global properties bean
+2026-02-13T13:55:03.747+05:30 DEBUG 23824 --- [notification-service] [           main] .a.r.l.a.MessagingMessageListenerAdapter : Inferred argument type for public void com.ecommerce.notificationservice.consumer.OrderStatusChangedEventConsumer.handleOrderStatusChanged(com.ecommerce.notificationservice.dto.OrderStatusChangedEvent) is class com.ecommerce.notificationservice.dto.OrderStatusChangedEvent
+2026-02-13T13:55:03.747+05:30 DEBUG 23824 --- [notification-service] [           main] o.s.a.r.l.SimpleMessageListenerContainer : No global properties bean
+2026-02-13T13:55:03.837+05:30  INFO 23824 --- [notification-service] [           main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+2026-02-13T13:55:03.882+05:30  INFO 23824 --- [notification-service] [           main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+2026-02-13T13:55:03.887+05:30  INFO 23824 --- [notification-service] [           main] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-02-13T13:55:03.905+05:30  INFO 23824 --- [notification-service] [           main] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-02-13T13:55:03.906+05:30  INFO 23824 --- [notification-service] [           main] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-02-13T13:55:03.906+05:30  INFO 23824 --- [notification-service] [           main] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-02-13T13:55:03.906+05:30  INFO 23824 --- [notification-service] [           main] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-02-13T13:55:03.906+05:30  INFO 23824 --- [notification-service] [           main] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-02-13T13:55:03.906+05:30  INFO 23824 --- [notification-service] [           main] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
+2026-02-13T13:55:03.907+05:30  INFO 23824 --- [notification-service] [           main] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-02-13T13:55:04.307+05:30  INFO 23824 --- [notification-service] [           main] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-02-13T13:55:04.313+05:30  INFO 23824 --- [notification-service] [           main] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 30
+2026-02-13T13:55:04.315+05:30  INFO 23824 --- [notification-service] [           main] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
+2026-02-13T13:55:04.317+05:30  INFO 23824 --- [notification-service] [           main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1770971104316 with initial instances count: 6
+2026-02-13T13:55:04.324+05:30  INFO 23824 --- [notification-service] [           main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application NOTIFICATION-SERVICE with eureka with status UP
+2026-02-13T13:55:04.325+05:30  INFO 23824 --- [notification-service] [           main] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1770971104325, current=UP, previous=STARTING]
+2026-02-13T13:55:04.330+05:30  INFO 23824 --- [notification-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_NOTIFICATION-SERVICE/LAPTOP-7I23K6ER.mshome.net:notification-service:8085: registering service...
+2026-02-13T13:55:04.356+05:30  INFO 23824 --- [notification-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8085 (http) with context path '/'
+2026-02-13T13:55:04.357+05:30  INFO 23824 --- [notification-service] [           main] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 8085
+2026-02-13T13:55:04.367+05:30 DEBUG 23824 --- [notification-service] [           main] o.s.a.r.l.SimpleMessageListenerContainer : Starting Rabbit listener container.
+2026-02-13T13:55:04.370+05:30  INFO 23824 --- [notification-service] [           main] o.s.a.r.c.CachingConnectionFactory       : Attempting to connect to: [localhost:5672]
+2026-02-13T13:55:04.403+05:30  INFO 23824 --- [notification-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_NOTIFICATION-SERVICE/LAPTOP-7I23K6ER.mshome.net:notification-service:8085 - registration status: 204
+2026-02-13T13:55:04.455+05:30  INFO 23824 --- [notification-service] [           main] o.s.a.r.c.CachingConnectionFactory       : Created new connection: rabbitConnectionFactory#1e364cea:0/SimpleConnection@4ac73165 [delegate=amqp://admin@127.0.0.1:5672/, localPort=6956]
+2026-02-13T13:55:04.464+05:30 DEBUG 23824 --- [notification-service] [           main] o.s.amqp.rabbit.core.RabbitAdmin         : Initializing declarations
+2026-02-13T13:55:04.481+05:30 DEBUG 23824 --- [notification-service] [           main] o.s.a.r.c.CachingConnectionFactory       : Creating cached Rabbit Channel from AMQChannel(amqp://admin@127.0.0.1:5672/,1)
+2026-02-13T13:55:04.489+05:30 DEBUG 23824 --- [notification-service] [           main] o.s.amqp.rabbit.core.RabbitTemplate      : Executing callback RabbitAdmin$$Lambda/0x00000158b5b21d20 on RabbitMQ Channel: Cached Rabbit Channel: AMQChannel(amqp://admin@127.0.0.1:5672/,1), conn: Proxy@6c85dbe8 Shared Rabbit Connection: SimpleConnection@4ac73165 [delegate=amqp://admin@127.0.0.1:5672/, localPort=6956]
+2026-02-13T13:55:04.490+05:30 DEBUG 23824 --- [notification-service] [           main] o.s.amqp.rabbit.core.RabbitAdmin         : declaring Exchange 'order.exchange'
+2026-02-13T13:55:04.498+05:30 DEBUG 23824 --- [notification-service] [           main] o.s.amqp.rabbit.core.RabbitAdmin         : declaring Queue 'order.created.queue'
+2026-02-13T13:55:04.503+05:30 DEBUG 23824 --- [notification-service] [           main] o.s.amqp.rabbit.core.RabbitAdmin         : declaring Queue 'order.status-changed.queue'
+2026-02-13T13:55:04.506+05:30 DEBUG 23824 --- [notification-service] [           main] o.s.amqp.rabbit.core.RabbitAdmin         : declaring Queue 'order.ready.queue'
+2026-02-13T13:55:04.510+05:30 DEBUG 23824 --- [notification-service] [           main] o.s.amqp.rabbit.core.RabbitAdmin         : Binding destination [order.created.queue (QUEUE)] to exchange [order.exchange] with routing key [order.created]
+2026-02-13T13:55:04.521+05:30 DEBUG 23824 --- [notification-service] [           main] o.s.amqp.rabbit.core.RabbitAdmin         : Binding destination [order.status-changed.queue (QUEUE)] to exchange [order.exchange] with routing key [order.status.changed]
+2026-02-13T13:55:04.524+05:30 DEBUG 23824 --- [notification-service] [           main] o.s.amqp.rabbit.core.RabbitAdmin         : Binding destination [order.ready.queue (QUEUE)] to exchange [order.exchange] with routing key [order.ready]
+2026-02-13T13:55:04.531+05:30 DEBUG 23824 --- [notification-service] [           main] o.s.amqp.rabbit.core.RabbitAdmin         : Declarations finished
+2026-02-13T13:55:04.538+05:30 DEBUG 23824 --- [notification-service] [ntContainer#0-1] o.s.amqp.rabbit.core.RabbitTemplate      : Executing callback RabbitAdmin$$Lambda/0x00000158b5b27890 on RabbitMQ Channel: Cached Rabbit Channel: AMQChannel(amqp://admin@127.0.0.1:5672/,1), conn: Proxy@6c85dbe8 Shared Rabbit Connection: SimpleConnection@4ac73165 [delegate=amqp://admin@127.0.0.1:5672/, localPort=6956]
+2026-02-13T13:55:04.547+05:30 DEBUG 23824 --- [notification-service] [ntContainer#0-1] o.s.a.r.listener.BlockingQueueConsumer   : Starting consumer Consumer@7f006525: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
+2026-02-13T13:55:04.569+05:30 DEBUG 23824 --- [notification-service] [ntContainer#0-1] o.s.a.r.listener.BlockingQueueConsumer   : Started on queue 'order.created.queue' with tag amq.ctag-hGkHD6r_Qlu3QpSKIUMWIQ: Consumer@7f006525: tags=[[]], channel=Cached Rabbit Channel: AMQChannel(amqp://admin@127.0.0.1:5672/,1), conn: Proxy@6c85dbe8 Shared Rabbit Connection: SimpleConnection@4ac73165 [delegate=amqp://admin@127.0.0.1:5672/, localPort=6956], acknowledgeMode=AUTO local queue size=0
+2026-02-13T13:55:04.569+05:30 DEBUG 23824 --- [notification-service] [pool-2-thread-3] o.s.a.r.listener.BlockingQueueConsumer   : ConsumeOK: Consumer@7f006525: tags=[[amq.ctag-hGkHD6r_Qlu3QpSKIUMWIQ]], channel=Cached Rabbit Channel: AMQChannel(amqp://admin@127.0.0.1:5672/,1), conn: Proxy@6c85dbe8 Shared Rabbit Connection: SimpleConnection@4ac73165 [delegate=amqp://admin@127.0.0.1:5672/, localPort=6956], acknowledgeMode=AUTO local queue size=0
+2026-02-13T13:55:04.569+05:30 DEBUG 23824 --- [notification-service] [           main] o.s.a.r.l.SimpleMessageListenerContainer : Starting Rabbit listener container.
+2026-02-13T13:55:04.579+05:30 DEBUG 23824 --- [notification-service] [ntContainer#1-1] o.s.a.r.c.CachingConnectionFactory       : Creating cached Rabbit Channel from AMQChannel(amqp://admin@127.0.0.1:5672/,2)
+2026-02-13T13:55:04.580+05:30 DEBUG 23824 --- [notification-service] [ntContainer#1-1] o.s.amqp.rabbit.core.RabbitTemplate      : Executing callback RabbitAdmin$$Lambda/0x00000158b5b27890 on RabbitMQ Channel: Cached Rabbit Channel: AMQChannel(amqp://admin@127.0.0.1:5672/,2), conn: Proxy@6c85dbe8 Shared Rabbit Connection: SimpleConnection@4ac73165 [delegate=amqp://admin@127.0.0.1:5672/, localPort=6956]
+2026-02-13T13:55:04.582+05:30 DEBUG 23824 --- [notification-service] [ntContainer#1-1] o.s.a.r.listener.BlockingQueueConsumer   : Starting consumer Consumer@e9f28: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
+2026-02-13T13:55:04.589+05:30 DEBUG 23824 --- [notification-service] [ntContainer#1-1] o.s.a.r.listener.BlockingQueueConsumer   : Started on queue 'order.ready.queue' with tag amq.ctag-RJJcgR-rla2H6nudmEggYQ: Consumer@e9f28: tags=[[]], channel=Cached Rabbit Channel: AMQChannel(amqp://admin@127.0.0.1:5672/,2), conn: Proxy@6c85dbe8 Shared Rabbit Connection: SimpleConnection@4ac73165 [delegate=amqp://admin@127.0.0.1:5672/, localPort=6956], acknowledgeMode=AUTO local queue size=0
+2026-02-13T13:55:04.589+05:30 DEBUG 23824 --- [notification-service] [pool-2-thread-4] o.s.a.r.listener.BlockingQueueConsumer   : ConsumeOK: Consumer@e9f28: tags=[[amq.ctag-RJJcgR-rla2H6nudmEggYQ]], channel=Cached Rabbit Channel: AMQChannel(amqp://admin@127.0.0.1:5672/,2), conn: Proxy@6c85dbe8 Shared Rabbit Connection: SimpleConnection@4ac73165 [delegate=amqp://admin@127.0.0.1:5672/, localPort=6956], acknowledgeMode=AUTO local queue size=0
+2026-02-13T13:55:04.589+05:30 DEBUG 23824 --- [notification-service] [           main] o.s.a.r.l.SimpleMessageListenerContainer : Starting Rabbit listener container.
+2026-02-13T13:55:04.600+05:30 DEBUG 23824 --- [notification-service] [ntContainer#2-1] o.s.a.r.c.CachingConnectionFactory       : Creating cached Rabbit Channel from AMQChannel(amqp://admin@127.0.0.1:5672/,3)
+2026-02-13T13:55:04.601+05:30 DEBUG 23824 --- [notification-service] [ntContainer#2-1] o.s.amqp.rabbit.core.RabbitTemplate      : Executing callback RabbitAdmin$$Lambda/0x00000158b5b27890 on RabbitMQ Channel: Cached Rabbit Channel: AMQChannel(amqp://admin@127.0.0.1:5672/,3), conn: Proxy@6c85dbe8 Shared Rabbit Connection: SimpleConnection@4ac73165 [delegate=amqp://admin@127.0.0.1:5672/, localPort=6956]
+2026-02-13T13:55:04.603+05:30 DEBUG 23824 --- [notification-service] [ntContainer#2-1] o.s.a.r.listener.BlockingQueueConsumer   : Starting consumer Consumer@2b52e068: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
+2026-02-13T13:55:04.613+05:30 DEBUG 23824 --- [notification-service] [ntContainer#2-1] o.s.a.r.listener.BlockingQueueConsumer   : Started on queue 'order.status-changed.queue' with tag amq.ctag-7aHWQ3Uv6RbXncdhmBpiLg: Consumer@2b52e068: tags=[[]], channel=Cached Rabbit Channel: AMQChannel(amqp://admin@127.0.0.1:5672/,3), conn: Proxy@6c85dbe8 Shared Rabbit Connection: SimpleConnection@4ac73165 [delegate=amqp://admin@127.0.0.1:5672/, localPort=6956], acknowledgeMode=AUTO local queue size=0
+2026-02-13T13:55:04.613+05:30 DEBUG 23824 --- [notification-service] [pool-2-thread-5] o.s.a.r.listener.BlockingQueueConsumer   : ConsumeOK: Consumer@2b52e068: tags=[[amq.ctag-7aHWQ3Uv6RbXncdhmBpiLg]], channel=Cached Rabbit Channel: AMQChannel(amqp://admin@127.0.0.1:5672/,3), conn: Proxy@6c85dbe8 Shared Rabbit Connection: SimpleConnection@4ac73165 [delegate=amqp://admin@127.0.0.1:5672/, localPort=6956], acknowledgeMode=AUTO local queue size=0
+2026-02-13T13:55:04.631+05:30  INFO 23824 --- [notification-service] [           main] c.e.n.NotificationServiceApplication     : Started NotificationServiceApplication in 16.757 seconds (process running for 18.0)
+2026-02-13T13:55:12.119+05:30  INFO 23824 --- [notification-service] [nio-8085-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-02-13T13:55:12.120+05:30  INFO 23824 --- [notification-service] [nio-8085-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-02-13T13:55:12.122+05:30  INFO 23824 --- [notification-service] [nio-8085-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-02-13T13:55:22.416+05:30 ERROR 23824 --- [notification-service] [nio-8085-exec-2] c.e.n.security.JwtService                : JWT validation error: Illegal base64 character: '-'
+2026-02-13T13:55:22.432+05:30 ERROR 23824 --- [notification-service] [nio-8085-exec-2] c.e.n.s.JwtAuthenticationEntryPoint      : Unauthorized error: Full authentication is required to access this resource
+2026-02-13T13:55:26.530+05:30 ERROR 23824 --- [notification-service] [nio-8085-exec-8] c.e.n.security.JwtService                : JWT validation error: Illegal base64 character: '-'
+2026-02-13T13:55:26.532+05:30 ERROR 23824 --- [notification-service] [nio-8085-exec-8] c.e.n.s.JwtAuthenticationEntryPoint      : Unauthorized error: Full authentication is required to access this resource

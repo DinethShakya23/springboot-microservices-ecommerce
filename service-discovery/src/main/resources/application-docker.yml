@@ -1,0 +1,31 @@
+# Docker profile configuration
+---
+spring:
+  config:
+    activate:
+      on-profile: docker
+
+server:
+  port: 8761
+
+eureka:
+  server:
+    enable-self-preservation: true
+    eviction-interval-timer-in-ms: 60000
+
+  instance:
+    hostname: eureka-server
+    prefer-ip-address: true
+    register-with-eureka: false
+    fetch-registry: false
+
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+    service-url:
+      defaultZone: http://eureka-server:8761/eureka/
+
+logging:
+  level:
+    com.netflix.eureka: DEBUG
+    com.netflix.discovery: DEBUG

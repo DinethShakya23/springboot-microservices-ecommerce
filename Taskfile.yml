@@ -1,10 +1,10 @@
-version: '3'
+version: "3"
 
 vars:
   GOOS: "{{default OS .GOOS}}"
-  MVNW: '{{if eq .GOOS "windows"}}mvnw.cmd{{else}}./mvnw{{end}}'          # Maven Wrapper command based on OS
-  DC_DIR: "deployment/docker-compose"                                     # Directory containing Docker Compose files
-  INFRA_DC_FILE: "{{.DC_DIR}}/infra.yml"                      # Infrastructure Docker Compose file
+  MVNW: '{{if eq .GOOS "windows"}}mvnw.cmd{{else}}./mvnw{{end}}' # Maven Wrapper command based on OS
+  DC_DIR: "deployment/docker-compose" # Directory containing Docker Compose files
+  INFRA_DC_FILE: "{{.DC_DIR}}/infra.yml" # Infrastructure Docker Compose file
 #  APPS_DC_FILE: "{{.DC_DIR}}/apps.yml"
 #  MONITORING_DC_FILE: "{{.DC_DIR}}/monitoring.yml"
 #  SLEEP_CMD: '{{if eq .GOOS "windows"}}timeout{{else}}sleep{{end}}'
@@ -12,32 +12,32 @@ vars:
 tasks:
   default:
     cmds:
-      - task: test                  # Default task runs tests
+      - task: test # Default task runs tests
   test:
-    deps: [format]                  # Format code before testing
+    deps: [format] # Format code before testing
     cmds:
-      - "{{.MVNW}} clean verify"     # Run Maventests
+      - "{{.MVNW}} clean verify" # Run Maventests
 
   format:
     cmds:
-      - "{{.MVNW}} spotless:apply"     # Apply code formatting
+      - "{{.MVNW}} spotless:apply" # Apply code formatting
 
   build:
     cmds:
       - "{{.MVNW}} -pl catalog-service spring-boot:build-image -DskipTests"
-#      - "{{.MVNW}} -pl order-service spring-boot:build-image -DskipTests"
-#      - "{{.MVNW}} -pl notification-service spring-boot:build-image -DskipTests"
-#      - "{{.MVNW}} -pl api-gateway spring-boot:build-image -DskipTests"
-#      - "{{.MVNW}} -pl bookstore-webapp spring-boot:build-image -DskipTests"
+  #      - "{{.MVNW}} -pl order-service spring-boot:build-image -DskipTests"
+  #      - "{{.MVNW}} -pl notification-service spring-boot:build-image -DskipTests"
+  #      - "{{.MVNW}} -pl api-gateway spring-boot:build-image -DskipTests"
+  #      - "{{.MVNW}} -pl bookstore-webapp spring-boot:build-image -DskipTests"
 
   start_infra:
     cmds:
-      - "docker compose -f {{.INFRA_DC_FILE}} up -d"        # Start infrastructure services
+      - "docker compose -f {{.INFRA_DC_FILE}} up -d" # Start infrastructure services
 
   stop_infra:
     cmds:
-      - "docker compose -f {{.INFRA_DC_FILE}} stop"        # Stop infrastructure services
-      - "docker compose -f {{.INFRA_DC_FILE}} rm -f"       # Remove stopped containers
+      - "docker compose -f {{.INFRA_DC_FILE}} stop" # Stop infrastructure services
+      - "docker compose -f {{.INFRA_DC_FILE}} rm -f" # Remove stopped containers
 
   restart_infra:
     cmds:
@@ -80,4 +80,178 @@ tasks:
     vars:
       DURATION: "{{default 5 .DURATION}}"
     cmds:
-      - "{{.SLEEP_CMD}} {{.DURATION}}"
+      - '{{if eq .GOOS "windows"}}powershell -c "Start-Sleep -Seconds {{.DURATION}}"{{else}}sleep {{.DURATION}}{{end}}'
+
+  # ── Individual Service Tasks ──────────────────────────────────────────
+
+  run_discovery:
+    desc: "Start Service Discovery (Eureka) on port 8761"
+    cmds:
+      - "{{.MVNW}} -pl service-discovery spring-boot:run"
+
+  run_gateway:
+    desc: "Start API Gateway on port 8090"
+    cmds:
+      - "{{.MVNW}} -pl api-gateway spring-boot:run"
+
+  run_catalog:
+    desc: "Start Catalog Service on port 8081"
+    cmds:
+      - "{{.MVNW}} -pl catalog-service spring-boot:run"
+
+  run_user:
+    desc: "Start User Management Service on port 8082"
+    cmds:
+      - "{{.MVNW}} -pl user-management-service spring-boot:run"
+
+  run_cart:
+    desc: "Start Cart Service on port 8083"
+    cmds:
+      - "{{.MVNW}} -pl cart-service spring-boot:run"
+
+  run_order:
+    desc: "Start Order Service on port 8084"
+    cmds:
+      - "{{.MVNW}} -pl order-service spring-boot:run"
+
+  run_notification:
+    desc: "Start Notification Service on port 8085"
+    cmds:
+      - "{{.MVNW}} -pl notification-service spring-boot:run"
+
+  run_frontend:
+    desc: "Start React frontend dev server on port 3000"
+    dir: frontend
+    cmds:
+      - "npm run dev"
+
+  # ── Compound Tasks ────────────────────────────────────────────────────
+
+  run_all:
+    desc: "Start the entire application (infra + backend + frontend) with one command"
+    cmds:
+      # Step 1: Start infrastructure containers (PostgreSQL, Redis, RabbitMQ)
+      - task: start_infra
+      - task: sleep
+        vars: { DURATION: 10 }
+      # Step 2: Start Service Discovery (Eureka) in a new window
+      - task: _launch
+        vars:
+          {
+            SERVICE: service-discovery,
+            ARGS: "-pl service-discovery spring-boot:run",
+          }
+      - task: sleep
+        vars: { DURATION: 20 }
+      # Step 3: Start API Gateway in a new window
+      - task: _launch
+        vars: { SERVICE: api-gateway, ARGS: "-pl api-gateway spring-boot:run" }
+      - task: sleep
+        vars: { DURATION: 5 }
+      # Step 4: Start all microservices in new windows
+      - task: _launch
+        vars:
+          {
+            SERVICE: catalog-service,
+            ARGS: "-pl catalog-service spring-boot:run",
+          }
+      - task: _launch
+        vars:
+          {
+            SERVICE: user-management,
+            ARGS: "-pl user-management-service spring-boot:run",
+          }
+      - task: _launch
+        vars:
+          { SERVICE: cart-service, ARGS: "-pl cart-service spring-boot:run" }
+      - task: _launch
+        vars:
+          { SERVICE: order-service, ARGS: "-pl order-service spring-boot:run" }
+      - task: _launch
+        vars:
+          {
+            SERVICE: notification,
+            ARGS: "-pl notification-service spring-boot:run",
+          }
+      - task: sleep
+        vars: { DURATION: 5 }
+      # Step 5: Start React frontend in a new window
+      - task: _launch_frontend
+
+  stop_all:
+    desc: "Stop everything: frontend, all backend services, and infrastructure"
+    cmds:
+      # Kill processes on all application ports
+      - for: [3000, 8085, 8084, 8083, 8082, 8081, 8090, 8761]
+        cmd: '{{if eq .GOOS "windows"}}powershell -NoProfile -c "Get-NetTCPConnection -LocalPort {{.ITEM}} -State Listen -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue }"{{else}}lsof -ti:{{.ITEM}} | xargs -r kill -9 2>/dev/null || true{{end}}'
+      # Stop infrastructure containers
+      - task: stop_infra
+
+  run_backend:
+    desc: "Start infra + all backend services (each in its own window)"
+    cmds:
+      - task: start_infra
+      - task: sleep
+        vars: { DURATION: 10 }
+      - task: _launch
+        vars:
+          {
+            SERVICE: service-discovery,
+            ARGS: "-pl service-discovery spring-boot:run",
+          }
+      - task: sleep
+        vars: { DURATION: 20 }
+      - task: _launch
+        vars: { SERVICE: api-gateway, ARGS: "-pl api-gateway spring-boot:run" }
+      - task: sleep
+        vars: { DURATION: 5 }
+      - task: _launch
+        vars:
+          {
+            SERVICE: catalog-service,
+            ARGS: "-pl catalog-service spring-boot:run",
+          }
+      - task: _launch
+        vars:
+          {
+            SERVICE: user-management,
+            ARGS: "-pl user-management-service spring-boot:run",
+          }
+      - task: _launch
+        vars:
+          { SERVICE: cart-service, ARGS: "-pl cart-service spring-boot:run" }
+      - task: _launch
+        vars:
+          { SERVICE: order-service, ARGS: "-pl order-service spring-boot:run" }
+      - task: _launch
+        vars:
+          {
+            SERVICE: notification,
+            ARGS: "-pl notification-service spring-boot:run",
+          }
+
+  # ── Status & Logs ───────────────────────────────────────────────────
+
+  status:
+    desc: "Show which services are running"
+    cmds:
+      - '{{if eq .GOOS "windows"}}powershell -NoProfile -File .taskscripts/status.ps1{{else}}echo ""; echo "  SERVICE              PORT    STATUS"; echo "  ───────────────────  ──────  ──────"; for pair in "Eureka:8761" "API Gateway:8090" "Catalog:8081" "User Management:8082" "Cart:8083" "Order:8084" "Notification:8085" "Frontend:3000"; do name="${pair%%:*}"; port="${pair##*:}"; running=$(lsof -ti:$port 2>/dev/null); if [ -n "$running" ]; then status="UP"; else status="DOWN"; fi; printf "  %-20s %5s    %s\n" "$name" "$port" "$status"; done; echo ""{{end}}'
+
+  logs:
+    desc: "Tail a service log (usage: task logs -- service-name)"
+    cmds:
+      - '{{if eq .GOOS "windows"}}powershell -NoProfile -Command "Get-Content -Path ''logs/{{.CLI_ARGS}}.log'' -Tail 50 -Wait"{{else}}tail -f logs/{{.CLI_ARGS}}.log{{end}}'
+
+  # ── Internal helper tasks (prefixed with _) ───────────────────────────
+
+  _launch:
+    internal: true
+    desc: "Launch a Spring Boot service in the background with log output"
+    cmds:
+      - '{{if eq .GOOS "windows"}}powershell -NoProfile -File .taskscripts/launch.ps1 -Service {{.SERVICE}} -Args "{{.ARGS}}"{{else}}mkdir -p logs && nohup ./mvnw {{.ARGS}} > logs/{{.SERVICE}}.log 2> logs/{{.SERVICE}}-error.log &{{end}}'
+
+  _launch_frontend:
+    internal: true
+    desc: "Launch the React frontend in the background with log output"
+    cmds:
+      - '{{if eq .GOOS "windows"}}powershell -NoProfile -File .taskscripts/launch-frontend.ps1{{else}}mkdir -p logs && cd frontend && nohup npm run dev > ../logs/frontend.log 2> ../logs/frontend-error.log &{{end}}'

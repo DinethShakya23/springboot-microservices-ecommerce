@@ -37,3 +37,16 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+### Logs ###
+logs/
+
+### Documentation / Session Files ###
+EXECUTION_PLAN.md
+PROGRESS_TRACKING.md
+ISSUES_LOG.md
+ISSUES_AND_SOLUTIONS.md
+API_REFERENCE.md
+SESSION_*_HANDOFF.md
+SESSION_HANDOFF_TEMPLATE.md
+fix_passwords.sql
