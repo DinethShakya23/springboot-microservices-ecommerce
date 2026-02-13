@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DdlMappings">
+    <mapping uuid="5a020ba4-1c45-4243-8978-01ca086383d8" name="postgres@localhost Mapping">
+      <data-sources db="74bada27-42e1-4b94-b98b-265d9ff23e89" />
+    </mapping>
+  </component>
+</project>
