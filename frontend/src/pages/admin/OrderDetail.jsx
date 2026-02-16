@@ -7,6 +7,9 @@ import {
   ChefHat,
   Package,
   Truck,
+  CheckCircle,
+  AlertTriangle,
+  Timer,
 } from "lucide-react";
 import { adminOrderApi } from "../../api";
 import { StatusBadge, formatPrice, formatDate } from "../../components/Shared";
@@ -57,7 +60,7 @@ export default function AdminOrderDetail() {
     setUpdating(true);
     try {
       await adminOrderApi.updateStatus(id, flow.next);
-      toast.success(`Order ${flow.next.toLowerCase()}`);
+      toast.success(`Order ${flow.next.toLowerCase().replace("_", " ")}`);
       loadOrder();
     } catch (err) {
       toast.error(err.response?.data?.message || "Update failed");
@@ -94,73 +97,83 @@ export default function AdminOrderDetail() {
   const currentIdx = STATUS_STEPS.findIndex((s) => s.key === order.status);
 
   return (
-    <div>
-      <div className="page-header">
+    <div className="admin-page">
+      {/* Header */}
+      <div className="admin-page-header">
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <Link to="/admin/orders" className="btn btn-ghost btn-sm">
+          <Link to="/admin/orders" className="btn btn-outline btn-sm">
             <ArrowLeft size={16} />
           </Link>
           <div>
-            <h1 style={{ marginBottom: 4 }}>Order #{order.orderNumber}</h1>
-            <span style={{ color: "var(--text-muted)", fontSize: 14 }}>
+            <h1>Order #{order.orderNumber}</h1>
+            <p className="admin-page-subtitle">
               {order.customerName && <>{order.customerName} &middot; </>}
               {formatDate(order.createdAt)}
-            </span>
+            </p>
           </div>
         </div>
         <StatusBadge status={order.status} />
       </div>
 
-      {/* Timeline */}
-      {!isFinal && (
-        <div className="card" style={{ marginBottom: 24 }}>
-          <div className="card-body">
-            <div className="order-timeline">
-              {STATUS_STEPS.map((step, i) => {
-                const Icon = step.icon;
-                const done = i <= currentIdx;
-                return (
-                  <div
-                    key={step.key}
-                    className={`timeline-step ${done ? "active" : ""} ${i === currentIdx ? "current" : ""}`}
-                  >
-                    <div className="timeline-icon">
-                      <Icon size={18} />
-                    </div>
-                    <span className="timeline-label">{step.label}</span>
-                    {i < STATUS_STEPS.length - 1 && (
-                      <div
-                        className={`timeline-connector ${i < currentIdx ? "active" : ""}`}
-                      />
-                    )}
-                  </div>
-                );
-              })}
-            </div>
+      {/* Status alerts */}
+      {order.status === "REJECTED" && (
+        <div className="admin-alert admin-alert-danger">
+          <AlertTriangle size={18} />
+          <div>
+            <strong>Order Rejected</strong>
+            {order.rejectionNotes && <p>{order.rejectionNotes}</p>}
           </div>
         </div>
       )}
-
-      {order.status === "REJECTED" && (
-        <div className="alert alert-danger" style={{ marginBottom: 24 }}>
-          <strong>Rejected</strong>
-          {order.rejectionNotes && <> — {order.rejectionNotes}</>}
+      {order.status === "CANCELLED" && (
+        <div className="admin-alert admin-alert-warning">
+          <AlertTriangle size={18} />
+          <span>This order was cancelled by the customer.</span>
         </div>
       )}
-      {order.status === "CANCELLED" && (
-        <div className="alert alert-warning" style={{ marginBottom: 24 }}>
-          This order was cancelled by the customer.
+      {order.status === "COMPLETED" && (
+        <div className="admin-alert admin-alert-success">
+          <CheckCircle size={18} />
+          <span>This order has been completed successfully.</span>
+        </div>
+      )}
+
+      {/* Timeline */}
+      {!isFinal && (
+        <div className="admin-card" style={{ marginBottom: 20 }}>
+          <div className="admin-timeline">
+            {STATUS_STEPS.map((step, i) => {
+              const Icon = step.icon;
+              const done = i <= currentIdx;
+              return (
+                <div
+                  key={step.key}
+                  className={`admin-timeline-step ${done ? "done" : ""} ${i === currentIdx ? "current" : ""}`}
+                >
+                  <div className="admin-timeline-icon">
+                    <Icon size={18} />
+                  </div>
+                  <span className="admin-timeline-label">{step.label}</span>
+                  {i < STATUS_STEPS.length - 1 && (
+                    <div
+                      className={`admin-timeline-line ${i < currentIdx ? "done" : ""}`}
+                    />
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </div>
       )}
 
       {/* Actions */}
       {!isFinal && (
-        <div className="card" style={{ marginBottom: 24 }}>
-          <div className="card-header">
+        <div className="admin-card" style={{ marginBottom: 20 }}>
+          <div className="admin-card-header">
             <h3>Actions</h3>
           </div>
           <div
-            className="card-body"
+            className="admin-card-body"
             style={{
               display: "flex",
               gap: 12,
@@ -178,31 +191,24 @@ export default function AdminOrderDetail() {
                 {updating ? "Updating..." : flow.label}
               </button>
             )}
-            {!isFinal && order.status !== "COMPLETED" && (
+            {order.status !== "COMPLETED" && (
               <>
                 {!showReject ? (
                   <button
                     className="btn btn-danger"
                     onClick={() => setShowReject(true)}
                   >
-                    <XCircle size={14} /> Reject
+                    <XCircle size={14} /> Reject Order
                   </button>
                 ) : (
-                  <div
-                    style={{
-                      display: "flex",
-                      gap: 8,
-                      alignItems: "flex-end",
-                      flex: 1,
-                    }}
-                  >
+                  <div className="admin-reject-form">
                     <div className="form-group" style={{ flex: 1, margin: 0 }}>
                       <label className="form-label">Rejection Reason</label>
                       <input
                         className="form-input"
                         value={rejectReason}
                         onChange={(e) => setRejectReason(e.target.value)}
-                        placeholder="Reason for rejection"
+                        placeholder="Enter reason for rejection..."
                       />
                     </div>
                     <button
@@ -210,7 +216,7 @@ export default function AdminOrderDetail() {
                       onClick={handleReject}
                       disabled={updating}
                     >
-                      {updating ? "Rejecting..." : "Confirm Reject"}
+                      {updating ? "Rejecting..." : "Confirm"}
                     </button>
                     <button
                       className="btn btn-ghost"
@@ -229,75 +235,83 @@ export default function AdminOrderDetail() {
         </div>
       )}
 
-      {/* Items + Summary */}
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "1fr 340px",
-          gap: 24,
-          alignItems: "start",
-        }}
-      >
-        <div className="card">
-          <div className="card-header">
-            <h3>Items</h3>
+      {/* Items + Summary grid */}
+      <div className="admin-detail-grid">
+        <div className="admin-card">
+          <div className="admin-card-header">
+            <h3>Order Items</h3>
           </div>
-          <div className="card-body" style={{ padding: 0 }}>
-            <div className="table-container">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Product</th>
-                    <th style={{ textAlign: "center" }}>Qty</th>
-                    <th style={{ textAlign: "right" }}>Price</th>
-                    <th style={{ textAlign: "right" }}>Subtotal</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {(order.items || []).map((item, i) => (
-                    <tr key={i}>
-                      <td>
+          <div className="admin-table-wrap">
+            <table className="admin-table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th style={{ textAlign: "center" }}>Qty</th>
+                  <th style={{ textAlign: "right" }}>Price</th>
+                  <th style={{ textAlign: "right" }}>Subtotal</th>
+                </tr>
+              </thead>
+              <tbody>
+                {(order.items || []).map((item, i) => (
+                  <tr key={i}>
+                    <td>
+                      <strong>
                         {item.productName || `Product #${item.productId}`}
-                      </td>
-                      <td style={{ textAlign: "center" }}>{item.quantity}</td>
-                      <td style={{ textAlign: "right" }}>
-                        {formatPrice(item.price)}
-                      </td>
-                      <td style={{ textAlign: "right" }}>
-                        {formatPrice(item.price * item.quantity)}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                      </strong>
+                    </td>
+                    <td style={{ textAlign: "center" }}>{item.quantity}</td>
+                    <td style={{ textAlign: "right" }}>
+                      {formatPrice(item.price)}
+                    </td>
+                    <td style={{ textAlign: "right" }}>
+                      <strong>{formatPrice(item.price * item.quantity)}</strong>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
 
-        <div className="card" style={{ position: "sticky", top: 88 }}>
-          <div className="card-header">
+        <div className="admin-card admin-summary-card">
+          <div className="admin-card-header">
             <h3>Summary</h3>
           </div>
-          <div className="card-body">
-            <div className="summary-row">
+          <div className="admin-card-body">
+            <div className="admin-summary-row">
               <span>Items</span>
               <span>{order.totalItems}</span>
             </div>
-            <div className="summary-row total">
+            <div className="admin-summary-row admin-summary-total">
               <span>Total</span>
               <span>{formatPrice(order.totalAmount)}</span>
             </div>
-            {order.notes && (
+            {order.pickupTime && (
               <div
                 style={{
-                  marginTop: 16,
+                  marginTop: 12,
                   padding: 12,
-                  background: "var(--bg)",
+                  background: "var(--info-bg, #eff6ff)",
                   borderRadius: "var(--radius)",
                   fontSize: 14,
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 8,
                 }}
               >
-                <strong>Customer Notes:</strong> {order.notes}
+                <Timer size={16} color="var(--info)" />
+                <div>
+                  <strong>Pickup Time</strong>
+                  <div style={{ color: "var(--text-secondary)" }}>
+                    {new Date(order.pickupTime).toLocaleString()}
+                  </div>
+                </div>
+              </div>
+            )}
+            {order.notes && (
+              <div className="admin-customer-notes">
+                <strong>Customer Notes</strong>
+                <p>{order.notes}</p>
               </div>
             )}
           </div>

@@ -2,6 +2,7 @@ package com.ecommerce.orderservice.dto;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import jakarta.validation.constraints.Size;
+import java.time.LocalDateTime;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -18,4 +19,6 @@ public class CreateOrderRequest {
     private String notes;
 
     private String contactPhone;
+
+    private LocalDateTime pickupTime;
 }

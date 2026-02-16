@@ -183,7 +183,7 @@ tasks:
     cmds:
       # Kill processes on all application ports
       - for: [3000, 8085, 8084, 8083, 8082, 8081, 8090, 8761]
-        cmd: '{{if eq .GOOS "windows"}}powershell -NoProfile -c "Get-NetTCPConnection -LocalPort {{.ITEM}} -State Listen -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue }"{{else}}lsof -ti:{{.ITEM}} | xargs -r kill -9 2>/dev/null || true{{end}}'
+        cmd: '{{if eq .GOOS "windows"}}powershell -NoProfile -File .taskscripts/stop-port.ps1 -Port {{.ITEM}}{{else}}lsof -ti:{{.ITEM}} | xargs -r kill -9 2>/dev/null || true{{end}}'
       # Stop infrastructure containers
       - task: stop_infra
 
@@ -248,7 +248,7 @@ tasks:
     internal: true
     desc: "Launch a Spring Boot service in the background with log output"
     cmds:
-      - '{{if eq .GOOS "windows"}}powershell -NoProfile -File .taskscripts/launch.ps1 -Service {{.SERVICE}} -Args "{{.ARGS}}"{{else}}mkdir -p logs && nohup ./mvnw {{.ARGS}} > logs/{{.SERVICE}}.log 2> logs/{{.SERVICE}}-error.log &{{end}}'
+      - '{{if eq .GOOS "windows"}}powershell -NoProfile -File .taskscripts/launch.ps1 -Service {{.SERVICE}} -Arguments "{{.ARGS}}"{{else}}mkdir -p logs && nohup ./mvnw {{.ARGS}} > logs/{{.SERVICE}}.log 2> logs/{{.SERVICE}}-error.log &{{end}}'
 
   _launch_frontend:
     internal: true

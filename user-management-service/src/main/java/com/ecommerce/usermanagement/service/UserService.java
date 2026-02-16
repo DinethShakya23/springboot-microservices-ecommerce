@@ -1,5 +1,13 @@
 package com.ecommerce.usermanagement.service;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import com.ecommerce.shared.dto.UserDto;
 import com.ecommerce.shared.enums.UserRole;
 import com.ecommerce.usermanagement.dto.ChangePasswordRequest;
@@ -8,14 +16,9 @@ import com.ecommerce.usermanagement.entity.User;
 import com.ecommerce.usermanagement.exception.ResourceNotFoundException;
 import com.ecommerce.usermanagement.exception.UserAlreadyExistsException;
 import com.ecommerce.usermanagement.repository.UserRepository;
-import java.util.List;
-import java.util.stream.Collectors;
+
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.security.access.AccessDeniedException;
-import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
@@ -140,6 +143,7 @@ public class UserService {
                 .lastName(user.getLastName())
                 .phoneNumber(user.getPhoneNumber())
                 .role(user.getRole())
+                .enabled(user.isEnabled())
                 .createdAt(user.getCreatedAt())
                 .updatedAt(user.getUpdatedAt())
                 .build();

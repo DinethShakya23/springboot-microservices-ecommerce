@@ -5,6 +5,7 @@ import {
   Minus,
   Plus,
   Package as PackageIcon,
+  Clock,
 } from "lucide-react";
 import { useCart } from "../context/CartContext";
 import { orderApi } from "../api";
@@ -16,6 +17,7 @@ export default function Cart() {
   const { cart, updateQuantity, removeItem, clearCart, fetchCart } = useCart();
   const [ordering, setOrdering] = useState(false);
   const [notes, setNotes] = useState("");
+  const [pickupDuration, setPickupDuration] = useState("30");
   const navigate = useNavigate();
 
   const handleQuantityChange = async (productId, currentQty, delta) => {
@@ -38,9 +40,20 @@ export default function Cart() {
   };
 
   const handleCheckout = async () => {
+    if (!pickupDuration) {
+      toast.error("Please select a pickup time");
+      return;
+    }
+    const durationMinutes = parseInt(pickupDuration);
+    const pickupDate = new Date(Date.now() + durationMinutes * 60000);
+
     setOrdering(true);
     try {
-      const res = await orderApi.create(notes ? { notes } : {});
+      const payload = {
+        ...(notes ? { notes } : {}),
+        pickupTime: pickupDate.toISOString(),
+      };
+      const res = await orderApi.create(payload);
       toast.success("Order placed successfully!");
       await fetchCart();
       navigate(`/orders/${res.data.data.id}`);
@@ -175,6 +188,32 @@ export default function Cart() {
                 placeholder="Any special instructions..."
                 style={{ resize: "vertical" }}
               />
+            </div>
+
+            <div className="form-group" style={{ marginTop: 12 }}>
+              <label className="form-label">
+                <Clock
+                  size={14}
+                  style={{ marginRight: 4, verticalAlign: "middle" }}
+                />
+                Pickup Time <span style={{ color: "var(--danger)" }}>*</span>
+              </label>
+              <select
+                className="form-input"
+                value={pickupDuration}
+                onChange={(e) => setPickupDuration(e.target.value)}
+                required
+              >
+                <option value="15">15 minutes</option>
+                <option value="30">30 minutes</option>
+                <option value="45">45 minutes</option>
+                <option value="60">1 hour</option>
+                <option value="90">1.5 hours</option>
+                <option value="120">2 hours</option>
+              </select>
+              <small style={{ color: "var(--text-muted)", fontSize: 12 }}>
+                Select how long from now you'd like to pick up your order
+              </small>
             </div>
 
             <button

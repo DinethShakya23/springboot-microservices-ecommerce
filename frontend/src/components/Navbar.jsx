@@ -7,9 +7,7 @@ import {
   User,
   LogOut,
   Store,
-  LayoutDashboard,
   ChevronDown,
-  Users,
   Leaf,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
@@ -117,29 +115,31 @@ export default function Navbar() {
           {isAuthenticated && (
             <>
               {!isAdmin && (
-                <NavLink
-                  to="/cart"
-                  className={({ isActive }) =>
-                    `nav-link ${isActive ? "active" : ""}`
-                  }
-                >
-                  <ShoppingCart size={18} />
-                  <span>Cart</span>
-                  {cartCount > 0 && (
-                    <span className="nav-badge">{cartCount}</span>
-                  )}
-                </NavLink>
-              )}
+                <>
+                  <NavLink
+                    to="/cart"
+                    className={({ isActive }) =>
+                      `nav-link ${isActive ? "active" : ""}`
+                    }
+                  >
+                    <ShoppingCart size={18} />
+                    <span>Cart</span>
+                    {cartCount > 0 && (
+                      <span className="nav-badge">{cartCount}</span>
+                    )}
+                  </NavLink>
 
-              <NavLink
-                to="/orders"
-                className={({ isActive }) =>
-                  `nav-link ${isActive ? "active" : ""}`
-                }
-              >
-                <Package size={18} />
-                <span>Orders</span>
-              </NavLink>
+                  <NavLink
+                    to="/orders"
+                    className={({ isActive }) =>
+                      `nav-link ${isActive ? "active" : ""}`
+                    }
+                  >
+                    <Package size={18} />
+                    <span>Orders</span>
+                  </NavLink>
+                </>
+              )}
 
               <div className="dropdown" ref={notifRef}>
                 <button
@@ -222,18 +222,6 @@ export default function Navbar() {
                 )}
               </div>
 
-              {isAdmin && (
-                <NavLink
-                  to="/admin"
-                  className={({ isActive }) =>
-                    `nav-link ${isActive ? "active" : ""}`
-                  }
-                >
-                  <LayoutDashboard size={18} />
-                  <span>Admin</span>
-                </NavLink>
-              )}
-
               <div className="dropdown" ref={userMenuRef}>
                 <button
                   className="user-menu-trigger"
@@ -264,13 +252,15 @@ export default function Navbar() {
                     >
                       <User size={16} /> Profile
                     </Link>
-                    <Link
-                      to="/orders"
-                      className="dropdown-item"
-                      onClick={() => setShowUserMenu(false)}
-                    >
-                      <Package size={16} /> My Orders
-                    </Link>
+                    {!isAdmin && (
+                      <Link
+                        to="/orders"
+                        className="dropdown-item"
+                        onClick={() => setShowUserMenu(false)}
+                      >
+                        <Package size={16} /> My Orders
+                      </Link>
+                    )}
                     <div className="dropdown-divider" />
                     <button
                       className="dropdown-item"

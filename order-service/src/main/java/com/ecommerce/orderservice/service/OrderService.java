@@ -1,28 +1,39 @@
 package com.ecommerce.orderservice.service;
 
-import com.ecommerce.orderservice.client.CartServiceClient;
-import com.ecommerce.orderservice.dto.*;
-import com.ecommerce.orderservice.entity.Order;
-import com.ecommerce.orderservice.entity.OrderItem;
-import com.ecommerce.orderservice.exception.InvalidStatusTransitionException;
-import com.ecommerce.orderservice.exception.OrderException;
-import com.ecommerce.orderservice.exception.OrderNotFoundException;
-import com.ecommerce.orderservice.messaging.OrderEventPublisher;
-import com.ecommerce.orderservice.repository.OrderRepository;
-import com.ecommerce.shared.dto.ApiResponse;
-import com.ecommerce.shared.enums.OrderStatus;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
+
+import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.ecommerce.orderservice.client.CartServiceClient;
+import com.ecommerce.orderservice.dto.CartDto;
+import com.ecommerce.orderservice.dto.CartItemDto;
+import com.ecommerce.orderservice.dto.CreateOrderRequest;
+import com.ecommerce.orderservice.dto.OrderItemResponse;
+import com.ecommerce.orderservice.dto.OrderResponse;
+import com.ecommerce.orderservice.dto.OrderSummaryResponse;
+import com.ecommerce.orderservice.dto.RejectOrderRequest;
+import com.ecommerce.orderservice.dto.UpdateStatusRequest;
+import com.ecommerce.orderservice.entity.Order;
+import com.ecommerce.orderservice.entity.OrderItem;
+import com.ecommerce.orderservice.exception.InvalidStatusTransitionException;
+import com.ecommerce.orderservice.exception.OrderException;
+import com.ecommerce.orderservice.event.DashboardUpdateEvent;
+import com.ecommerce.orderservice.exception.OrderNotFoundException;
+import com.ecommerce.orderservice.messaging.OrderEventPublisher;
+import com.ecommerce.orderservice.repository.OrderRepository;
+import com.ecommerce.shared.dto.ApiResponse;
+import com.ecommerce.shared.enums.OrderStatus;
+
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
 @Service
 @RequiredArgsConstructor
@@ -32,6 +43,7 @@ public class OrderService {
     private final OrderRepository orderRepository;
     private final CartServiceClient cartServiceClient;
     private final OrderEventPublisher orderEventPublisher;
+    private final ApplicationEventPublisher applicationEventPublisher;
 
     /**
      * Create a new order from user's cart (checkout)
@@ -67,6 +79,7 @@ public class OrderService {
                 .totalAmount(cart.getTotalAmount())
                 .totalItems(cart.getItemCount())
                 .notes(request.getNotes())
+                .pickupTime(request.getPickupTime())
                 .build();
 
         // Add order items from cart
@@ -97,6 +110,10 @@ public class OrderService {
 
         // Publish order created event
         orderEventPublisher.publishOrderCreated(savedOrder);
+
+        // Publish dashboard update event (fires after transaction commits)
+        applicationEventPublisher.publishEvent(
+                DashboardUpdateEvent.orderCreated(this, savedOrder.getOrderNumber(), savedOrder.getCustomerName()));
 
         return mapToOrderResponse(savedOrder);
     }
@@ -220,6 +237,11 @@ public class OrderService {
             orderEventPublisher.publishOrderReady(savedOrder);
         }
 
+        // Publish dashboard update event (fires after transaction commits)
+        applicationEventPublisher.publishEvent(
+                DashboardUpdateEvent.statusChanged(this, savedOrder.getOrderNumber(),
+                        savedOrder.getCustomerName(), previousStatus.name(), newStatus.name()));
+
         return mapToOrderResponse(savedOrder);
     }
 
@@ -248,6 +270,11 @@ public class OrderService {
         // Publish status changed event with rejection reason
         orderEventPublisher.publishOrderStatusChanged(savedOrder, previousStatus, request.getReason());
 
+        // Publish dashboard update event (fires after transaction commits)
+        applicationEventPublisher.publishEvent(
+                DashboardUpdateEvent.orderRejected(this, savedOrder.getOrderNumber(),
+                        savedOrder.getCustomerName(), previousStatus.name(), request.getReason()));
+
         return mapToOrderResponse(savedOrder);
     }
 
@@ -265,7 +292,19 @@ public class OrderService {
                 .completedCount(orderRepository.countByStatus(OrderStatus.COMPLETED))
                 .rejectedCount(orderRepository.countByStatus(OrderStatus.REJECTED))
                 .totalCount(orderRepository.count())
+                .totalRevenue(orderRepository.sumCompletedRevenue())
                 .build();
+    }
+
+    /**
+     * Get active orders (not COMPLETED/REJECTED) for dashboard
+     */
+    @Transactional(readOnly = true)
+    public List<OrderSummaryResponse> getActiveOrders() {
+        log.debug("Admin: Fetching active orders for dashboard");
+        return orderRepository.findActiveOrders().stream()
+                .map(this::mapToOrderSummaryResponse)
+                .collect(Collectors.toList());
     }
 
     // ========== Helper Methods ==========
@@ -301,6 +340,7 @@ public class OrderService {
                 .totalItems(order.getTotalItems())
                 .notes(order.getNotes())
                 .rejectionReason(order.getRejectionReason())
+                .pickupTime(order.getPickupTime())
                 .items(items)
                 .createdAt(order.getCreatedAt())
                 .updatedAt(order.getUpdatedAt())
@@ -323,6 +363,7 @@ public class OrderService {
                 .statusDescription(order.getStatus().getDescription())
                 .totalAmount(order.getTotalAmount())
                 .totalItems(order.getTotalItems())
+                .pickupTime(order.getPickupTime())
                 .createdAt(order.getCreatedAt())
                 .updatedAt(order.getUpdatedAt())
                 .build();
@@ -344,4 +385,5 @@ public class OrderService {
                 .unit(item.getUnit())
                 .build();
     }
+
 }

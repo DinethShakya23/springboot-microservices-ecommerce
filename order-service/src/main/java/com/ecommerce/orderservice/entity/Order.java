@@ -51,6 +51,9 @@ public class Order {
     @Column(name = "notes", length = 500)
     private String notes;
 
+    @Column(name = "pickup_time")
+    private LocalDateTime pickupTime;
+
     @Column(name = "rejection_reason", length = 500)
     private String rejectionReason;
 

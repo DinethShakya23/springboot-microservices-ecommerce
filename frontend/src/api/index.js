@@ -49,6 +49,7 @@ export const adminOrderApi = {
     client.put(`/orders/admin/${id}/status`, { status, notes }),
   reject: (id, reason) => client.put(`/orders/admin/${id}/reject`, { reason }),
   getStatistics: () => client.get("/orders/admin/statistics"),
+  getDashboardOrders: () => client.get("/orders/admin/dashboard-orders"),
 };
 
 export const adminUserApi = {

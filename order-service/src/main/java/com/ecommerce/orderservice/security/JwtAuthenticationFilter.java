@@ -31,17 +31,22 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             throws ServletException, IOException {
 
         final String authHeader = request.getHeader("Authorization");
+        final String tokenParam = request.getParameter("token");
         final String jwt;
         final String username;
 
         // Check if Authorization header is present and starts with "Bearer "
-        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+        // OR if token query parameter is present (for SSE connections)
+        if (authHeader != null && authHeader.startsWith("Bearer ")) {
+            jwt = authHeader.substring(7);
+        } else if (tokenParam != null && !tokenParam.isEmpty()) {
+            jwt = tokenParam;
+        } else {
             filterChain.doFilter(request, response);
             return;
         }
 
-        // Extract JWT token from header
-        jwt = authHeader.substring(7);
+        // Extract JWT token from header or param
 
         try {
             // Validate token first

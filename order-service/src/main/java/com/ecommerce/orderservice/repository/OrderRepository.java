@@ -1,16 +1,18 @@
 package com.ecommerce.orderservice.repository;
 
-import com.ecommerce.orderservice.entity.Order;
-import com.ecommerce.shared.enums.OrderStatus;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
+
+import com.ecommerce.orderservice.entity.Order;
+import com.ecommerce.shared.enums.OrderStatus;
 
 @Repository
 public interface OrderRepository extends JpaRepository<Order, Long> {
@@ -56,6 +58,12 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
     long countByStatus(OrderStatus status);
 
     /**
+     * Sum total revenue from completed orders
+     */
+    @Query("SELECT COALESCE(SUM(o.totalAmount), 0) FROM Order o WHERE o.status = 'COMPLETED'")
+    java.math.BigDecimal sumCompletedRevenue();
+
+    /**
      * Count orders for a user
      */
     long countByUserId(Long userId);
@@ -93,4 +101,10 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
      */
     @Query("SELECT o FROM Order o LEFT JOIN FETCH o.items WHERE o.id = :id AND o.userId = :userId")
     Optional<Order> findByIdAndUserIdWithItems(@Param("id") Long id, @Param("userId") Long userId);
+
+    /**
+     * Find active orders (not COMPLETED or REJECTED) for dashboard
+     */
+    @Query("SELECT o FROM Order o WHERE o.status NOT IN ('COMPLETED', 'REJECTED') ORDER BY o.createdAt DESC")
+    List<Order> findActiveOrders();
 }

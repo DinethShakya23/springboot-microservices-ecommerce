@@ -7,6 +7,7 @@ import {
   Clock,
   ChefHat,
   Truck,
+  Timer,
 } from "lucide-react";
 import { orderApi } from "../api";
 import { StatusBadge, formatPrice, formatDate } from "../components/Shared";
@@ -189,6 +190,28 @@ export default function OrderDetail() {
               <span>Total</span>
               <span>{formatPrice(order.totalAmount)}</span>
             </div>
+            {order.pickupTime && (
+              <div
+                style={{
+                  marginTop: 16,
+                  padding: 12,
+                  background: "var(--info-bg, #eff6ff)",
+                  borderRadius: "var(--radius)",
+                  fontSize: 14,
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 8,
+                }}
+              >
+                <Timer size={16} color="var(--info)" />
+                <div>
+                  <strong>Pickup Time</strong>
+                  <div style={{ color: "var(--text-secondary)" }}>
+                    {new Date(order.pickupTime).toLocaleString()}
+                  </div>
+                </div>
+              </div>
+            )}
             {order.notes && (
               <div
                 style={{

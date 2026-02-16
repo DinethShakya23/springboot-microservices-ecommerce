@@ -30,6 +30,7 @@ public class OrderResponse {
     private Integer totalItems;
     private String notes;
     private String rejectionReason;
+    private LocalDateTime pickupTime;
     private List<OrderItemResponse> items;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;

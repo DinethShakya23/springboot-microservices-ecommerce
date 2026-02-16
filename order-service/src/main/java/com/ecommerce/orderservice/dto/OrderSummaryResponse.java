@@ -27,6 +27,7 @@ public class OrderSummaryResponse {
     private String statusDescription;
     private BigDecimal totalAmount;
     private Integer totalItems;
+    private LocalDateTime pickupTime;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 }

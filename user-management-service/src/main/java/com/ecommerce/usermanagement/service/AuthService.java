@@ -1,22 +1,27 @@
 package com.ecommerce.usermanagement.service;
 
-import com.ecommerce.shared.dto.UserDto;
-import com.ecommerce.shared.enums.UserRole;
-import com.ecommerce.usermanagement.dto.*;
-import com.ecommerce.usermanagement.entity.RefreshToken;
-import com.ecommerce.usermanagement.entity.User;
-import com.ecommerce.usermanagement.exception.AuthenticationException;
-import com.ecommerce.usermanagement.exception.UserAlreadyExistsException;
-import com.ecommerce.usermanagement.repository.UserRepository;
-import com.ecommerce.usermanagement.security.JwtService;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import com.ecommerce.shared.dto.UserDto;
+import com.ecommerce.shared.enums.UserRole;
+import com.ecommerce.usermanagement.dto.AuthResponse;
+import com.ecommerce.usermanagement.dto.LoginRequest;
+import com.ecommerce.usermanagement.dto.RefreshTokenRequest;
+import com.ecommerce.usermanagement.dto.RegisterRequest;
+import com.ecommerce.usermanagement.entity.RefreshToken;
+import com.ecommerce.usermanagement.entity.User;
+import com.ecommerce.usermanagement.exception.AuthenticationException;
+import com.ecommerce.usermanagement.exception.UserAlreadyExistsException;
+import com.ecommerce.usermanagement.repository.UserRepository;
+import com.ecommerce.usermanagement.security.JwtService;
+
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
 @Service
 @RequiredArgsConstructor
@@ -124,6 +129,7 @@ public class AuthService {
                 .lastName(user.getLastName())
                 .phoneNumber(user.getPhoneNumber())
                 .role(user.getRole())
+                .enabled(user.isEnabled())
                 .createdAt(user.getCreatedAt())
                 .updatedAt(user.getUpdatedAt())
                 .build();

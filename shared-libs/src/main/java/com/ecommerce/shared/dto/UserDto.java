@@ -21,6 +21,7 @@ public class UserDto {
     private String lastName;
     private String phoneNumber;
     private UserRole role;
+    private Boolean enabled;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 }

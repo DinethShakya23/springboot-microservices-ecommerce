@@ -22,4 +22,5 @@ public class OrderStatistics {
     private long completedCount;
     private long rejectedCount;
     private long totalCount;
+    private java.math.BigDecimal totalRevenue;
 }
